@@ -126,3 +126,17 @@ document.activeElement 是浏览器原生 DOM API 中的一个只读属性。它
 - 它是只读的，你不能写 document.activeElement = someElement 来改变焦点（那会报错）。要改变焦点，必须调用元素的 .focus() 或 .blur() 方法。
 
 - 在 React 里读取 document.activeElement 一般放在事件处理函数或 useEffect 里，不要放在渲染逻辑里。
+
+# 关于 useReducer
+STATE WITH useReducer（使用 useReducer 管理状态）
+👉 这是一种设置状态的替代方式，非常适合复杂的状态以及彼此关联的状态片段。
+
+👉 将相关联的状态片段存储在一个 state 对象中。
+
+👉 useReducer 需要一个 reducer 函数，它包含更新状态的所有逻辑。这将状态逻辑与组件解耦。
+
+👉 reducer：一个纯函数（无副作用！），接收当前 state 和 action，并返回下一个 state。
+
+👉 action：描述“如何更新状态”的对象。
+
+👉 dispatch：用来触发状态更新的函数，通过从事件处理函数向 reducer “发送” actions。
