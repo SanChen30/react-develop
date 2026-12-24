@@ -57,17 +57,18 @@ array.at(index)
 
 取数组元素，但最大的特点是支持负数索引，arr.at(-1)，-1即是最后一个元素，比 arr[arr.length - 1] 更简洁，数组越界则返回 undefined，不报错
 
-
 # 关于渲染
 
 组件：function App (){}
 组件实例：<App />
 react element：App 函数中返回的JSX
 
-1. console.log(<App />)：返回的是 react element，内部调用 App 函数返回 react element 
-  $$typeof: Symbol(react.element)
-    -$$typeof：是 React 已实现的安全特性，为了保护我们免受跨站脚本攻击
-    -symbol 是 JavaScript 原始类型之一，它不能通过 JSON 传输，换句话说，像这样的 symbol 不可能来自 API 调用，如果某个黑客试图从哪个 API 发送给我们一个假的 react element，那么 React 就不会把这个 typeof 看作一个 symbol，再次，因为 symbol 不能通过 JSON 传输，因此 React 就不会把那个假的 react element 包含进 DOM，从而保护我们免受攻击。
+1. console.log(<App />)：返回的是 react element，内部调用 App 函数返回 react element
+   $$
+   typeof: Symbol(react.element)
+     -$$typeof：是 React 已实现的安全特性，为了保护我们免受跨站脚本攻击
+     -symbol 是 JavaScript 原始类型之一，它不能通过 JSON 传输，换句话说，像这样的 symbol 不可能来自 API 调用，如果某个黑客试图从哪个 API 发送给我们一个假的 react element，那么 React 就不会把这个 typeof 看作一个 symbol，再次，因为 symbol 不能通过 JSON 传输，因此 React 就不会把那个假的 react element 包含进 DOM，从而保护我们免受攻击。
+   $$
 
 正常使用组件实例：<TabContent item={content.at(0)} />
 
@@ -88,7 +89,6 @@ react element：App 函数中返回的JSX
 11. 当在事件处理函数中使用事件时，我们访问到的是一个合成事件对象（synthetic event object），而不是浏览器的原生对象，这是为了让事件在所有浏览器中的表现保持一致。区别在于，大多数合成事件都会冒泡，包括 focus、blur 和 change，而它们作为原生浏览器事件时是不冒泡的。只有 scroll 事件不会冒泡。
 12. React 是一个库（library），而不是一个框架（framework）。 这意味着你可以使用你最喜欢的第三方库来组装你的应用。缺点是你需要自己去寻找并学习所有这些额外的库。没关系，你将在本课程中学到最常用的那些库。
 
-
 # 关于 useEffect
 
 在渲染逻辑中改变state，会导致组件再次重新渲染自身，导致无限循环set state -> 组件重新渲染
@@ -96,11 +96,13 @@ react element：App 函数中返回的JSX
 useEffect 回调函数必须是同步的，以防竞态条件，所以想要写异步函数，需要外面再套一个函数，在里面定义异步函数并调用
 
 依赖数组为空，只在组件挂载后运行
+
 ## 关于清理函数的闭包
+
 return function () {
-    document.title = 'usePopcorn'
-    // 函数闭包捕获了title变量的值，组件卸载后打印的是最后一次的title值
-    console.log(`Clean up effect for movie ${title}`)
+document.title = 'usePopcorn'
+// 函数闭包捕获了title变量的值，组件卸载后打印的是最后一次的title值
+console.log(`Clean up effect for movie ${title}`)
 }
 
 ## 关于严格模式
@@ -113,9 +115,7 @@ React 通过 Hook 的“调用顺序”来唯一识别每个 Hook（存在 Fiber
 
 初始值只在首次渲染时生效，后续重渲染不会重新计算初始值，也可以在 useEffect 里更新状态，添加依赖数组；或直接使用派生状态，每次渲染都会重新计算
 
-惰性求值：useState的初始值可以是一个函数，函数只在组件首次渲染时执行一次，返回值作为初始值，后续更新不会重新计算初始值
-    - 这个函数必须是纯函数，没有副作用
-    - 这个函数应当不需要任何参数就能工作
+惰性求值：useState的初始值可以是一个函数，函数只在组件首次渲染时执行一次，返回值作为初始值，后续更新不会重新计算初始值 - 这个函数必须是纯函数，没有副作用 - 这个函数应当不需要任何参数就能工作
 
 # 关于 ref
 
@@ -128,6 +128,7 @@ document.activeElement 是浏览器原生 DOM API 中的一个只读属性。它
 - 在 React 里读取 document.activeElement 一般放在事件处理函数或 useEffect 里，不要放在渲染逻辑里。
 
 # 关于 useReducer
+
 STATE WITH useReducer（使用 useReducer 管理状态）
 👉 这是一种设置状态的替代方式，非常适合复杂的状态以及彼此关联的状态片段。
 
@@ -140,3 +141,166 @@ STATE WITH useReducer（使用 useReducer 管理状态）
 👉 action：描述“如何更新状态”的对象。
 
 👉 dispatch：用来触发状态更新的函数，通过从事件处理函数向 reducer “发送” actions。
+
+# 关于 vite
+
+## ESLint 在 CRA（create-react-app） 与 Vite 中的差异
+
+CRA 的妙处在于它预装了核心开发工具，其中很重要的一项是 ESLint——在 `npm start` 时就能实时报错，阻止 Bug 发生（终端输出 + 浏览器 Error Overlay）。
+
+**在 Vite 项目中配置 ESLint：**
+
+- 现代 Vite 的 React 模板已自带 `.eslintrc.cjs`，直接沿用模板配置即可。
+- 该文件由模板按 Vite 生态生成，规则集适配当前项目。
+- VS Code 安装 ESLint 扩展后会自动读取 `.eslintrc.cjs`，写代码时有实时波浪线提示。
+- Vite 默认不把 ESLint 接入开发服务器，`npm run dev` 时终端不会主动报 lint 错误。
+- 需要全量检查时手动运行 `npm run lint`，扫描项目并把问题打印到终端，适合提交前自查或 CI 门禁。
+
+关于 ESLint 配置文件：![ESLint配置文件](ppt/ESLint配置文件.png)
+
+下面是一份可以直接放进你笔记的整理版。我把内容重新编排成“场景 → 做法 → 注意点”的结构，保留全部关键命令和配置，同时补上了前后衔接，适合以后回看。
+
+
+## Vite 项目中 ESLint 的检查方式
+
+现代 Vite React 模板自带 `.eslintrc.cjs`，VS Code 的 ESLint 扩展会自动读取它，写代码时实时显示波浪线。
+
+Vite 默认不把 ESLint 接进开发服务器，`npm run dev` 时终端不会主动报 lint 错误。因此实际项目中通常把 ESLint 检查放在三个环节：**提交前**、**开发时**、**CI 兜底**。
+
+### 一、手动检查：`npm run lint`
+
+项目自带的 `lint` 脚本，手动扫描项目并把问题打印到终端。适合提交前自查或 CI 门禁。
+
+```bash
+npm run lint
+```
+
+只靠手动跑的问题：容易忘。于是有了下面的自动化方案。
+
+
+### 二、提交前自动拦截：Husky + lint-staged
+
+核心思路：执行 `git commit` 时，自动对**暂存区文件**跑 ESLint，不通过就阻止提交。
+
+**为什么需要 lint-staged**：全量跑 `npm run lint` 在大项目里很慢；`lint-staged` 只检查本次暂存的文件，速度快很多。
+
+**配置步骤（Husky v9+）：**
+
+```bash
+# 1. 安装
+npm install --save-dev husky lint-staged
+
+# 2. 初始化 Husky（创建 .husky/ 目录）
+npx husky init
+
+# 3. 配置 pre-commit 钩子
+echo "npx lint-staged" > .husky/pre-commit
+```
+
+在 `package.json` 里配置 `lint-staged`：
+
+```json
+{
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": "eslint --fix"
+  }
+}
+```
+
+或单独写 .lintstagedrc 文件
+
+.lintstagedrc
+```js
+{
+  "*.{js,jsx,ts,tsx}": ["eslint --fix", "prettier --write"]
+}
+```
+
+
+**执行效果**：每次 `git commit` 时，Husky 触发 `lint-staged`，对暂存的 JS/TS 文件跑 ESLint 并尝试 `--fix`。仍有无法自动修复的错误时，提交被阻止。
+
+**注意点**：
+- Husky 钩子脚本会提交到版本库，团队共享同一套检查规则。
+- 紧急情况可用 `git commit --no-verify` 跳过，但应谨慎。
+
+
+### 三、开发时实时检查：vite-plugin-checker
+
+如果想要 CRA 那种“写代码时终端/浏览器就报错”的体验，用 `vite-plugin-checker`。它在**独立 worker 线程**里跑 ESLint 和 TypeScript 检查，不阻塞 Vite 热更新。
+
+> 注意：旧的 `vite-plugin-eslint` 已停止维护，新项目用 `vite-plugin-checker` 替代。
+
+**安装：**
+
+```bash
+npm install vite-plugin-checker --save-dev
+```
+
+**配置 `vite.config.js`：**
+
+```js
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import checker from 'vite-plugin-checker'
+
+export default defineConfig({
+  plugins: [
+    react(),
+    checker({
+      eslint: {
+        lintCommand: 'eslint "./src/**/*.{js,jsx,ts,tsx}"'
+      }
+    })
+  ]
+})
+```
+
+**效果**：开发服务器启动时自动跑 ESLint，文件改动时重新检查，错误同时显示在终端和浏览器 Overlay 上。
+
+**可选**：只想开发时检查、构建时跳过，加 `enableBuild: false`。
+
+
+### 四、CI 流水线兜底
+
+很多项目还会在 CI（如 GitHub Actions）里跑 `npm run lint`，作为合并前的强制门禁。
+
+在项目根目录创建 .github/workflows/lint.yml，在 .github/workflows/ 里加一个 npm run lint 的 workflow，再在 GitHub 分支保护里把它的 check 设为必过，lint 失败就无法合并 PR。
+
+Husky 可以被 `--no-verify` 绕过；CI 检查是不可绕过的最后保障。
+
+
+### 五、两种自动化方案对比
+
+| | Husky + lint-staged | vite-plugin-checker |
+|---|---|---|
+| **触发时机** | `git commit` 时 | `npm run dev` 期间持续检查 |
+| **检查范围** | 仅暂存文件（快） | 项目源码（可配置） |
+| **反馈位置** | 终端 | 终端 + 浏览器 Overlay |
+| **核心作用** | 阻止有问题的代码进入仓库 | 开发时即时发现错误 |
+| **适合场景** | 团队协作、CI 门禁 | 个人开发体验、快速反馈 |
+
+两者互不冲突，可以同时用：`vite-plugin-checker` 负责开发时实时提醒，Husky 负责提交前最后一道防线，CI 负责不可绕过的兜底。
+
+
+### 一句话总结
+
+> 手动 `npm run lint` 是基础；**Husky + lint-staged** 解决“提交时自动拦截”；**vite-plugin-checker** 解决“开发时实时报错”；CI 里的 `npm run lint` 做最后兜底。四者构成完整的 ESLint 检查体系。
+
+# 关于 react router
+
+用户点击 <Link>
+  ↓
+History API 改 URL（不请求 HTML，只改地址栏，不触发浏览器向服务器请求新页面，所以页面不会刷新）。
+  ↓
+React Router 匹配组件，局部渲染
+  ↓
+组件用 fetch 请求 JSON API（只拿数据）
+  ↓
+拿到数据，setState，局部更新 DOM
+  ↓
+用户感觉就像原生 App 切换页面一样顺滑
+
+一句话区分：
+传统多页：改 URL → 找服务器要新 HTML → 整页重载。
+
+SPA：改 URL（History API）→ JS 换组件 → 用 fetch 只拿数据 → 局部更新 DOM，从不重载页面。
