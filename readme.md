@@ -304,3 +304,27 @@ React Router 匹配组件，局部渲染
 传统多页：改 URL → 找服务器要新 HTML → 整页重载。
 
 SPA：改 URL（History API）→ JS 换组件 → 用 fetch 只拿数据 → 局部更新 DOM，从不重载页面。
+
+# 关于为 react 设置样式 
+
+  Link 组件对于选中的链接不会加class类名，NavLink 组件会给选中的链接加class="active"类名，这里的 active 是 React Router 提供的普通全局类名，不会随着 CSS Modules 一起变成 _active_abc12。所以在使用 CSS Modules 时，由于直接在.module.css文件里写 .active 类名会加上随机ID，导致匹配不上 NavLink 生成的全局 active 类名，所以需要在外面套一个 :global(.active) 告诉编译器保留 .active 原始名称。如果不使用 CSS Modules，直接写全局 CSS index.css ，就不需要 :global()。
+
+最优解：CSS modules
+
+react 不关心你如何为应用程序设置样式，CSS 不应该是全局的，CSS 应该限定于单个组件的作用域
+
+![alt text](ppt/设置CSS的几种方法.png)
+
+CSS Modules 开箱即用，不需要安装任何东西，只需为每个组件创建一个外部CSS文件，文件名为 组件名.module.css
+
+CSS Modules 编译后会给元素加上类名，类名格式为 外部文件定义的类名+随机ID
+
+![alt text](image.png)
+
+所以即使在全局组件中，拥有多个相同类名都不会重复，这两个类实际上都是独特的，使它们拥有不同的样式
+
+## vite pblic目录和src/assets目录的区别
+
+public：原样复制到最终输出目录，不经过打包、哈希、压缩，用绝对路径直接访问。
+
+assets：经过 Vite 的构建处理（哈希、压缩、小文件内联），通过 import 引入，路径由打包器重写。
