@@ -305,6 +305,23 @@ React Router 匹配组件，局部渲染
 
 SPA：改 URL（History API）→ JS 换组件 → 用 fetch 只拿数据 → 局部更新 DOM，从不重载页面。
 
+
+## `<Outlet />`：子路由的显示位置
+
+嵌套路由匹配后，父组件中的 `<Outlet />` 会被对应的子路由组件替换。它本身不是一条路由。
+
+## `<Route index element={...} />`：父路径的默认子路由
+
+index 路由表示父路由路径下没有子路径时的默认渲染，相当于"该路径的首页"。
+
+在 `App.jsx` 中，它对应 `/app`——当 URL 正好是父路由 `/app` 时，显示 `CityList`。它没有自己的 `path`，不能和同级路由同时匹配。
+
+## `<Route path="*" element={...} />`：兜底路由
+
+`*` 匹配前面没有路由匹配到的路径。你这里的 `PageNotFound` 用来显示 404 页面，例如访问 `/something-unknown` 时显示它。
+
+简单记：`index` 是默认子路由，`*` 是未匹配时的兜底，`Outlet` 是嵌套路由内容的插槽。
+
 # 关于为 react 设置样式 
 
   Link 组件对于选中的链接不会加class类名，NavLink 组件会给选中的链接加class="active"类名，这里的 active 是 React Router 提供的普通全局类名，不会随着 CSS Modules 一起变成 _active_abc12。所以在使用 CSS Modules 时，由于直接在.module.css文件里写 .active 类名会加上随机ID，导致匹配不上 NavLink 生成的全局 active 类名，所以需要在外面套一个 :global(.active) 告诉编译器保留 .active 原始名称。如果不使用 CSS Modules，直接写全局 CSS index.css ，就不需要 :global()。
