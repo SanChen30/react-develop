@@ -1,4 +1,6 @@
+import { useState, useEffect } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+
 import Product from './pages/Product'
 import Pricing from './pages/Pricing'
 import HomePage from './pages/Homepage'
@@ -6,7 +8,7 @@ import PageNotFound from './pages/PageNotFound'
 import AppLayout from './pages/AppLayout'
 import Login from './pages/Login'
 import CityList from './components/CityList'
-import { useState, useEffect } from 'react'
+import CountryList from './components/CountryList'
 
 const BASE_URL = 'http://localhost:8000'
 
@@ -42,7 +44,10 @@ function App() {
             <Route index element={<CityList cities={cities} isLoading={isLoading} />} />
             {/* 索引路由，默认子路由，进入app默认进入的路由 */}
             <Route path="cities" element={<CityList cities={cities} isLoading={isLoading} />} />
-            <Route path="countries" element={<p>List of countries</p>} />
+            <Route
+              path="countries"
+              element={<CountryList cities={cities} isLoading={isLoading} />}
+            />
             <Route path="form" element={<p>Form</p>} />
           </Route>
           {/* path="*" 捕获任何没有被我们的Routes匹配到的URL */}

@@ -1,3 +1,5 @@
+/* eslint react/prop-types: off */
+
 import styles from "./CountryItem.module.css";
 
 function CountryItem({ country }) {
